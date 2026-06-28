@@ -1,7 +1,7 @@
 @extends('layouts.admin') @section('title','Configuracoes')
 @section('content')
 <h4 class="mb-3">Configuracoes do Sistema</h4>
-<form method="POST" action="{{ route('admin.settings.update') }}" class="card p-4">@csrf
+<form method="POST" action="{{ route('admin.settings.update') }}" class="card p-4">@csrf @method('PUT')
     <div class="row g-3">
         <div class="col-md-6"><label class="form-label">Nome da Empresa</label>
             <input name="company_name" class="form-control" value="{{ old('company_name', $settings['company_name'] ?? config('app.name')) }}"></div>

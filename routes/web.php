@@ -89,7 +89,8 @@ Route::middleware(['auth', 'block.terminated', 'log.activity'])->group(function 
         Route::get('logs/{log}', [LogController::class, 'show'])->name('logs.show');
         Route::get('logs/export/csv', [LogController::class, 'exportCsv'])->name('logs.export.csv');
 
-        Route::resource('settings', SettingController::class)->only(['index', 'update']);
+        Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
         Route::resource('users', UserController::class);
     });
 });
